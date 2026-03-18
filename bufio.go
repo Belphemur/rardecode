@@ -45,7 +45,7 @@ func (br *bufVolumeReader) fill() error {
 		return br.readErr()
 	}
 	br.i = 0
-	for i := 0; i < maxEmptyReads; i++ {
+	for range maxEmptyReads {
 		br.n, br.err = br.r.Read(br.buf)
 		if br.n > 0 {
 			return nil

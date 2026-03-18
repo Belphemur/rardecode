@@ -69,7 +69,7 @@ func init() {
 	var ii byte
 	var iu, units int32
 	for i, n := range []int{n0, n1, n2, n3, n4} {
-		for j := 0; j < n; j++ {
+		for range n {
 			units += int32(i)
 			index2Units[ii] = units
 			for iu <= units {
@@ -92,7 +92,7 @@ func (r *rangeCoder) init(br io.ByteReader) error {
 	r.br = br
 	r.low = 0
 	r.rnge = ^uint32(0)
-	for i := 0; i < 4; i++ {
+	for range 4 {
 		c, err := r.br.ReadByte()
 		if err != nil {
 			return err

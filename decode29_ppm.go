@@ -107,7 +107,7 @@ func (d *ppm29Decoder) fill(dr *decodeReader) ([]byte, error) {
 			return d.readFilterData()
 		case 4:
 			offset := 0
-			for i := 0; i < 3; i++ {
+			for range 3 {
 				c, err = d.m.ReadByte()
 				if err != nil {
 					return nil, err

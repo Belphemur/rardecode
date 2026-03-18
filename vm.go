@@ -38,7 +38,7 @@ func (v *vm) setIP(ip uint32) {
 // execute runs a list of commands on the vm.
 func (v *vm) execute(cmd []command) {
 	v.ip = 0 // reset instruction pointer
-	for n := 0; n < maxCommands; n++ {
+	for range maxCommands {
 		ip := v.ip
 		if ip >= uint32(len(cmd)) {
 			return

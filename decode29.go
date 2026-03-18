@@ -146,7 +146,7 @@ func (d *decoder29) parseVMFilter(buf []byte) (*filterBlock, error) {
 		if err != nil {
 			return nil, err
 		}
-		for i := 0; i < vmRegs-1; i++ {
+		for i := range vmRegs - 1 {
 			if bits&1 > 0 {
 				r[i], err = br.readUint32()
 				if err != nil {

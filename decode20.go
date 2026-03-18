@@ -40,7 +40,7 @@ func (d *decoder20) init(r byteReader, reset bool, size int64, ver int) {
 
 func readCodeLengthTable20(br *rarBitReader, table []byte) error {
 	var bitlength [19]byte
-	for i := 0; i < len(bitlength); i++ {
+	for i := range len(bitlength) {
 		n, err := br.readBits(4)
 		if err != nil {
 			return err

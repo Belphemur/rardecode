@@ -127,7 +127,7 @@ func filterDelta(n int, buf []byte) ([]byte, error) {
 	}
 
 	i := 0
-	for j := 0; j < n; j++ {
+	for j := range n {
 		var c byte
 		for k := j; k < len(res); k += n {
 			c -= buf[i]
@@ -164,7 +164,7 @@ func filterRGBV3(r map[int]uint32, global, buf []byte, offset int64) ([]byte, er
 		res = make([]byte, l, 2*l)
 	}
 
-	for c := 0; c < 3; c++ {
+	for c := range 3 {
 		var prevByte int
 		for i := c; i < len(res); i += 3 {
 			var predicted int
@@ -210,7 +210,7 @@ func filterAudioV3(r map[int]uint32, global, buf []byte, offset int64) ([]byte, 
 	}
 
 	chans := int(r[0])
-	for c := 0; c < chans; c++ {
+	for c := range chans {
 		var prevByte, byteCount int
 		var diff [7]int
 		var d, k [3]int
